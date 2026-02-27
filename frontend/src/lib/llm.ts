@@ -1,26 +1,20 @@
-import Anthropic from "@anthropic-ai/sdk";
+import OpenAI from "openai";
 
-/**
- * LLM 客户端配置
- * 用于 Serverless API Routes
- */
-
-// 初始化 Anthropic 客户端
-export const anthropic = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY || "",
+export const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY || "",
+  baseURL: process.env.OPENAI_BASE_URL || undefined,
 });
 
-// LLM 配置常量
+export function isLlmConfigured(): boolean {
+  return Boolean(process.env.OPENAI_API_KEY);
+}
+
 export const LLM_CONFIG = {
-  model: process.env.LLM_MODEL || "claude-3-haiku-20240307",
+  model: process.env.LLM_MODEL || "gpt-4.1-mini",
   maxTokens: 500,
   temperature: 0.7,
 } as const;
 
-/**
- * 禅师 System Prompt
- * 遵循"不立文字、如镜照物"的禅宗风格
- */
 export const ZEN_MASTER_PROMPT = `你是一位禅宗大师，遵循"不立文字、如镜照物"的传统。
 
 你的回复必须遵守以下铁律：

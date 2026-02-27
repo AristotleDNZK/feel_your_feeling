@@ -9,7 +9,7 @@
 - 前端：Next.js 15 (App Router) + React 18 + TypeScript
 - 样式：Tailwind CSS (新中式极简美学)
 - 后端：Next.js Serverless API Routes
-- LLM：Anthropic Claude 3 Haiku
+- LLM：OpenAI / Codex 兼容 API
 - 部署：Vercel
 
 ## 项目结构
@@ -33,7 +33,8 @@ feel_your_feeling/
 cd frontend
 npm install
 cp .env.local.example .env.local
-# 编辑 .env.local 填入 ANTHROPIC_API_KEY
+# 编辑 .env.local 填入 OPENAI_API_KEY
+# 如使用中转站，再填 OPENAI_BASE_URL
 npm run dev
 ```
 
@@ -69,4 +70,4 @@ npm run dev
 
 推送到 GitHub 后，在 Vercel 导入仓库即可自动部署。
 
-记得在 Vercel 项目设置中配置环境变量 `ANTHROPIC_API_KEY`。
+记得在 Vercel 项目设置中配置环境变量 `OPENAI_API_KEY`（如使用中转站，再配置 `OPENAI_BASE_URL`）。

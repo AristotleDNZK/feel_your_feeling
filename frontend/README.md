@@ -9,7 +9,7 @@ Next.js 全栈应用 + Vercel Serverless 部署
 - **样式**: Tailwind CSS (新中式极简美学)
 - **状态管理**: Zustand
 - **音频**: Howler.js
-- **LLM**: Anthropic Claude 3 Haiku
+- **LLM**: OpenAI / Codex 兼容 API
 - **部署**: Vercel
 
 ## 色彩规范
@@ -29,7 +29,8 @@ npm install
 2. **配置环境变量**
 ```bash
 cp .env.local.example .env.local
-# 编辑 .env.local 填入 ANTHROPIC_API_KEY
+# 编辑 .env.local 填入 OPENAI_API_KEY
+# 如使用中转站，再填 OPENAI_BASE_URL
 ```
 
 3. **启动开发服务器**
@@ -59,7 +60,7 @@ Content-Type: application/json
 响应：
 ```json
 {
-  "koanReply": "风吹幡动。是风动，还是幡动？",
+  "koanKey": "wind_banner",
   "timestamp": 1234567890
 }
 ```
@@ -116,7 +117,8 @@ git push origin main
 2. **导入到 Vercel**
    - 访问 vercel.com
    - Import Git Repository
-   - 配置环境变量 `ANTHROPIC_API_KEY`
+   - 配置环境变量 `OPENAI_API_KEY`
+   - 如使用中转站，再配置 `OPENAI_BASE_URL`
 
 3. **自动部署**
    - 每次 push 到 main 分支会自动触发部署

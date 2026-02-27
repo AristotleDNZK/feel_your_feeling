@@ -1,22 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { anthropic, LLM_CONFIG, ZEN_MASTER_PROMPT } from "@/lib/llm";
+import { isLlmConfigured, LLM_CONFIG, openai, ZEN_MASTER_PROMPT } from "@/lib/llm";
 
-/**
- * 禅师对话 API
- * POST /api/dialogue
- *
- * 请求体：
- * {
- *   "userInput": "用户的困扰",
- *   "sessionId": "可选的会话ID"
- * }
- */
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const { userInput, sessionId } = body;
 
-    // 验证输入
     if (!userInput || typeof userInput !== "string") {
       return NextResponse.json(
         { error: "userInput is required and must be a string" },
@@ -24,13 +13,22 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 调用 Claude API
-    const message = await anthropic.messages.create({
+    if (!isLlmConfigured()) {
+      return NextResponse.json(
+        { error: "OPENAI_API_KEY is not configured" },
+        { status: 500 }
+      );
+    }
+
+    const completion = await openai.chat.completions.create({
       model: LLM_CONFIG.model,
-      max_tokens: LLM_CONFIG.maxTokens,
       temperature: LLM_CONFIG.temperature,
-      system: ZEN_MASTER_PROMPT,
+      max_tokens: LLM_CONFIG.maxTokens,
       messages: [
+        {
+          role: "system",
+          content: ZEN_MASTER_PROMPT,
+        },
         {
           role: "user",
           content: userInput,
@@ -38,11 +36,8 @@ export async function POST(request: NextRequest) {
       ],
     });
 
-    // 提取回复
-    const zenReply =
-      message.content[0].type === "text" ? message.content[0].text : "";
+    const zenReply = completion.choices[0]?.message?.content?.trim() || "";
 
-    // 返回响应
     return NextResponse.json({
       zenReply,
       sessionId: sessionId || crypto.randomUUID(),
